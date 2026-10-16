@@ -1,39 +1,43 @@
 package com.empresa.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
 import java.time.LocalDateTime;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 @Entity
 @Table(name = "usuario")
 public class Usuario {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "idUsuario")
-    private Integer idUsuario;
-
-    @Column(name = "nombres", length = 100)
-    private String nombres;
-
-    @Column(name = "apellidos", length = 100)
-    private String apellidos;
-
-    @Column(name = "dni", length = 8)
-    private String dni;
-
-    @Column(name = "login", length = 15)
-    private String login;
-
-    @Column(name = "password", length = 200)
-    private String password;
-
-    @Column(name = "correo", length = 45)
-    private String correo;
-
-    @Column(name = "fechaRegistro")
-    private LocalDateTime fechaRegistro;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int idUsuario;
+	private String nombres;
+	private String apellidos;
+	private String dni;
+	private String login;
+	private String password;
+	private String correo;
+	private LocalDateTime fechaRegistro;
+	
+	public String getNombreCompleto() {
+		if (nombres != null && apellidos != null) {
+			return nombres.concat(" ").concat(apellidos);	
+		}else {
+			return ""; 
+		}
+	}
 }
+
+
+
+
+
+
+

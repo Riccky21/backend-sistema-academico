@@ -1,7 +1,9 @@
 package com.empresa.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @Data
 @NoArgsConstructor
@@ -23,4 +25,7 @@ public class Opcion {
 
     @Column(name = "ruta", columnDefinition = "TEXT")
     private String ruta;
+
+    @Column(name = "tipo")
+    private Short tipo;
 }

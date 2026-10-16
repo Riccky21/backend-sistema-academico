@@ -1,25 +1,35 @@
 package com.empresa.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+import lombok.Getter;
+import lombok.Setter;
+@Getter
+@Setter
 @Entity
 @Table(name = "rol_has_opcion")
 public class RolHasOpcion {
 
-    @EmbeddedId
-    private RolHasOpcionPK id;
+	
+	@EmbeddedId
+	private RolHasOpcionPK rolHasOpcionPK;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("idRol")
-    @JoinColumn(name = "idrol")
-    private Rol rol;
+	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+	@ManyToOne
+	@JoinColumn(name = "idRol", nullable = false, insertable = false, updatable = false)
+	private Rol rol;
+	
+	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+	@ManyToOne
+	@JoinColumn(name = "idOpcion", nullable = false, insertable = false, updatable = false)
+	private Opcion opcion;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("idOpcion")
-    @JoinColumn(name = "idopcion")
-    private Opcion opcion;
+	
+	
 }

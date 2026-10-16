@@ -1,20 +1,29 @@
 package com.empresa.controller;
 
-import com.empresa.entity.DataCatalogo;
-import com.empresa.service.DataCatalogoService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.empresa.entity.DataCatalogo;
+import com.empresa.service.DataCatalogoService;
+
+import lombok.RequiredArgsConstructor;
+
 @RestController
-@RequestMapping("/url/dataCatalogo")
+@RequiredArgsConstructor
+@RequestMapping("/api/dataCatalogo")
 public class DataCatalogoController {
 
-    @Autowired
-    private DataCatalogoService service;
+    private final DataCatalogoService service;
 
     @GetMapping
     public ResponseEntity<List<DataCatalogo>> listar() {

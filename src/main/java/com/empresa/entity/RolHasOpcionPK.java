@@ -1,21 +1,21 @@
 package com.empresa.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
-import lombok.*;
 import java.io.Serializable;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+import jakarta.persistence.Embeddable;
+
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@EqualsAndHashCode
 @Embeddable
 public class RolHasOpcionPK implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
+	private int idRol;
+	private int idOpcion;
 
-	@Column(name = "idrol")
-    private Integer idRol;
-
-    @Column(name = "idopcion")
-    private Integer idOpcion;
 }
