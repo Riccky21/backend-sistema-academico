@@ -1,0 +1,38 @@
+package com.empresa.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
+import com.empresa.entity.Seccion;
+import com.empresa.repository.SeccionRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class SeccionServiceImpl implements SeccionService {
+
+    private final  SeccionRepository seccionRepository;
+
+    @Override
+    public List<Seccion> listarSecciones() {
+        return seccionRepository.findAll();
+    }
+
+    @Override
+    public Optional<Seccion> buscarPorId(Integer id) {
+        return seccionRepository.findById(id);
+    }
+
+    @Override
+    public Seccion registrarSeccion(Seccion seccion) {
+        return seccionRepository.save(seccion);
+    }
+
+    @Override
+    public void eliminarSeccion(Integer id) {
+        seccionRepository.deleteById(id);
+    }
+}
