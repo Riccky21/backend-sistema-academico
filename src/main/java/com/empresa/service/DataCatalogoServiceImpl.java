@@ -45,4 +45,9 @@ public class DataCatalogoServiceImpl implements DataCatalogoService {
     public List<DataCatalogo> buscarPorDescripcion(String descripcion) {
         return repository.findByDescripcionContainingIgnoreCase(descripcion);
     }
+    
+	@Override
+	public List<DataCatalogo> listaDataCatalogo(int idTipo) {
+		return repository.listaDataCatalogo(idTipo);
+	}
 }
