@@ -1,5 +1,7 @@
 package com.empresa.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
@@ -17,14 +19,17 @@ public class Matricula {
     @Column(name = "idMatricula")
     private Integer idMatricula;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idEstudiante", nullable = false)
     private Estudiante estudiante;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idSeccion", nullable = false)
     private Seccion seccion;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idEstadoMatricula", nullable = false)
     private DataCatalogo estadoMatricula;

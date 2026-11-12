@@ -28,6 +28,9 @@ public class EstudianteServiceImpl implements EstudianteService {
 
     @Override
     public Estudiante registrarEstudiante(Estudiante estudiante) {
+        if (estudiante.getEstado() == null) {
+            estudiante.setEstado("1");
+        }
         return estudianteRepository.save(estudiante);
     }
 

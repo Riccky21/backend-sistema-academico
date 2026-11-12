@@ -1,5 +1,7 @@
 package com.empresa.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -15,9 +17,15 @@ public class Curso {
     @Column(name = "idCurso")
     private Integer idCurso;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idNivel", nullable = false)
     private DataCatalogo nivel;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idAreaCurso", nullable = false)
+    private DataCatalogo areaCurso;
 
     @Column(name = "codigoCurso", nullable = false, length = 20)
     private String codigoCurso;

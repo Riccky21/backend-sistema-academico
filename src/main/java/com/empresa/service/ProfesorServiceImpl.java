@@ -28,6 +28,9 @@ public class ProfesorServiceImpl implements ProfesorService {
 
     @Override
     public Profesor registrarProfesor(Profesor profesor) {
+        if (profesor.getEstado() == null) {
+            profesor.setEstado("1");
+        }
         return profesorRepository.save(profesor);
     }
 

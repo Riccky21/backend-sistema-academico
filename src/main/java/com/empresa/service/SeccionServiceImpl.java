@@ -28,6 +28,9 @@ public class SeccionServiceImpl implements SeccionService {
 
     @Override
     public Seccion registrarSeccion(Seccion seccion) {
+        if (seccion.getEstado() == null) {
+            seccion.setEstado("1");
+        }
         return seccionRepository.save(seccion);
     }
 

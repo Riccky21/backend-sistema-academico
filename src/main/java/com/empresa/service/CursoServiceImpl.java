@@ -28,6 +28,12 @@ public class CursoServiceImpl implements CursoService {
 
     @Override
     public Curso registrarCurso(Curso curso) {
+        if (curso.getCreditos() == null) {
+            curso.setCreditos(3);
+        }
+        if (curso.getEstado() == null) {
+            curso.setEstado("1");
+        }
         return cursoRepository.save(curso);
     }
 

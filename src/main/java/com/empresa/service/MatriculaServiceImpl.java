@@ -1,5 +1,7 @@
 package com.empresa.service;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,6 +30,12 @@ public class MatriculaServiceImpl implements MatriculaService {
 
     @Override
     public Matricula registrarMatricula(Matricula matricula) {
+        if (matricula.getFechaMatricula() == null) {
+            matricula.setFechaMatricula(LocalDateTime.now());
+        }
+        if (matricula.getMontoPago() == null) {
+            matricula.setMontoPago(BigDecimal.ZERO);
+        }
         return matriculaRepository.save(matricula);
     }
 
