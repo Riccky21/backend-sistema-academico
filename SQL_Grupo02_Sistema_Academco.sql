@@ -29,7 +29,7 @@ CREATE TABLE `catalogo` (
   `descripcion` text,
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -38,7 +38,7 @@ CREATE TABLE `catalogo` (
 
 LOCK TABLES `catalogo` WRITE;
 /*!40000 ALTER TABLE `catalogo` DISABLE KEYS */;
-INSERT INTO `catalogo` VALUES (1,'Nivel Académico','1'),(2,'Período Académico','1'),(3,'Estado Matrícula','1'),(4,'Tipo Documento','1'),(5,'Jornada','1');
+INSERT INTO `catalogo` VALUES (1,'Nivel Académico','1'),(2,'Período Académico','1'),(3,'Estado Matrícula','1'),(4,'Tipo Documento','1'),(5,'Jornada','1'),(6,'Área Curso','1'),(7,'Carrera','1'),(8,'Tipo Contrato','1');
 /*!40000 ALTER TABLE `catalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -52,13 +52,16 @@ DROP TABLE IF EXISTS `curso`;
 CREATE TABLE `curso` (
   `idCurso` int NOT NULL AUTO_INCREMENT,
   `idNivel` int NOT NULL,
+  `idAreaCurso` int NOT NULL,
   `codigoCurso` varchar(20) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `creditos` int DEFAULT '3',
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idCurso`),
   KEY `idNivel` (`idNivel`),
-  CONSTRAINT `curso_ibfk_1` FOREIGN KEY (`idNivel`) REFERENCES `datacatalogo` (`idDataCatalogo`)
+  KEY `idAreaCurso` (`idAreaCurso`),
+  CONSTRAINT `curso_ibfk_1` FOREIGN KEY (`idNivel`) REFERENCES `datacatalogo` (`idDataCatalogo`),
+  CONSTRAINT `curso_ibfk_2` FOREIGN KEY (`idAreaCurso`) REFERENCES `datacatalogo` (`idDataCatalogo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -68,7 +71,7 @@ CREATE TABLE `curso` (
 
 LOCK TABLES `curso` WRITE;
 /*!40000 ALTER TABLE `curso` DISABLE KEYS */;
-INSERT INTO `curso` VALUES (1,1,'CUR-01','Programación Java',4,'1'),(2,1,'CUR-02','Base de Datos SQL',4,'1'),(3,1,'CUR-03','Arquitectura Web',3,'1'),(4,2,'CUR-04','Gestión ITIL',3,'1'),(5,2,'CUR-05','Inteligencia de Negocios',4,'1');
+INSERT INTO `curso` VALUES (1,1,10,'CUR-01','Programación Java',4,'1'),(2,1,11,'CUR-02','Base de Datos SQL',4,'1'),(3,1,10,'CUR-03','Arquitectura Web',3,'1'),(4,2,12,'CUR-04','Gestión ITIL',3,'1'),(5,2,11,'CUR-05','Inteligencia de Negocios',4,'1');
 /*!40000 ALTER TABLE `curso` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -87,7 +90,7 @@ CREATE TABLE `datacatalogo` (
   PRIMARY KEY (`idDataCatalogo`),
   KEY `idCatalogo` (`idCatalogo`),
   CONSTRAINT `datacatalogo_ibfk_1` FOREIGN KEY (`idCatalogo`) REFERENCES `catalogo` (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -96,7 +99,7 @@ CREATE TABLE `datacatalogo` (
 
 LOCK TABLES `datacatalogo` WRITE;
 /*!40000 ALTER TABLE `datacatalogo` DISABLE KEYS */;
-INSERT INTO `datacatalogo` VALUES (1,'Pregrado','1',1),(2,'Postgrado','1',1),(3,'2026-I','1',2),(4,'2026-II','1',2),(5,'Registrada','1',3),(6,'Aprobada','1',3),(7,'Retirada','1',3),(8,'Mañana','1',5),(9,'Noche','1',5);
+INSERT INTO `datacatalogo` VALUES (1,'Pregrado','1',1),(2,'Postgrado','1',1),(3,'2026-I','1',2),(4,'2026-II','1',2),(5,'Registrada','1',3),(6,'Aprobada','1',3),(7,'Retirada','1',3),(8,'Mañana','1',5),(9,'Noche','1',5),(10,'Desarrollo de Software','1',6),(11,'Datos e Inteligencia de Negocios','1',6),(12,'Gestión y Procesos','1',6),(13,'Ingeniería de Sistemas','1',7),(14,'Administración','1',7),(15,'Contabilidad','1',7),(16,'Derecho','1',7),(17,'Ingeniería Civil','1',7),(18,'Tiempo Completo','1',8),(19,'Tiempo Parcial','1',8);
 /*!40000 ALTER TABLE `datacatalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -110,12 +113,15 @@ DROP TABLE IF EXISTS `estudiante`;
 CREATE TABLE `estudiante` (
   `idEstudiante` int NOT NULL AUTO_INCREMENT,
   `idUsuario` int NOT NULL,
+  `idCarrera` int NOT NULL,
   `codigoEstudiante` varchar(20) NOT NULL,
   `carrera` varchar(100) DEFAULT NULL,
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idEstudiante`),
   KEY `idUsuario` (`idUsuario`),
-  CONSTRAINT `estudiante_ibfk_1` FOREIGN KEY (`idUsuario`) REFERENCES `usuario` (`idUsuario`)
+  KEY `idCarrera` (`idCarrera`),
+  CONSTRAINT `estudiante_ibfk_1` FOREIGN KEY (`idUsuario`) REFERENCES `usuario` (`idUsuario`),
+  CONSTRAINT `estudiante_ibfk_2` FOREIGN KEY (`idCarrera`) REFERENCES `datacatalogo` (`idDataCatalogo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -125,7 +131,7 @@ CREATE TABLE `estudiante` (
 
 LOCK TABLES `estudiante` WRITE;
 /*!40000 ALTER TABLE `estudiante` DISABLE KEYS */;
-INSERT INTO `estudiante` VALUES (1,3,'EST-202601','Ingeniería de Sistemas','1'),(2,4,'EST-202602','Administración','1'),(3,1,'EST-202603','Contabilidad','1'),(4,2,'EST-202604','Derecho','1'),(5,5,'EST-202605','Ingeniería Civil','1');
+INSERT INTO `estudiante` VALUES (1,3,13,'EST-202601','Ingeniería de Sistemas','1'),(2,4,14,'EST-202602','Administración','1'),(3,1,15,'EST-202603','Contabilidad','1'),(4,2,16,'EST-202604','Derecho','1'),(5,5,17,'EST-202605','Ingeniería Civil','1');
 /*!40000 ALTER TABLE `estudiante` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -200,12 +206,15 @@ DROP TABLE IF EXISTS `profesor`;
 CREATE TABLE `profesor` (
   `idProfesor` int NOT NULL AUTO_INCREMENT,
   `idUsuario` int NOT NULL,
+  `idTipoContrato` int NOT NULL,
   `codigoProfesor` varchar(20) NOT NULL,
   `especialidad` varchar(100) DEFAULT NULL,
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idProfesor`),
   KEY `idUsuario` (`idUsuario`),
-  CONSTRAINT `profesor_ibfk_1` FOREIGN KEY (`idUsuario`) REFERENCES `usuario` (`idUsuario`)
+  KEY `idTipoContrato` (`idTipoContrato`),
+  CONSTRAINT `profesor_ibfk_1` FOREIGN KEY (`idUsuario`) REFERENCES `usuario` (`idUsuario`),
+  CONSTRAINT `profesor_ibfk_2` FOREIGN KEY (`idTipoContrato`) REFERENCES `datacatalogo` (`idDataCatalogo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -215,7 +224,7 @@ CREATE TABLE `profesor` (
 
 LOCK TABLES `profesor` WRITE;
 /*!40000 ALTER TABLE `profesor` DISABLE KEYS */;
-INSERT INTO `profesor` VALUES (1,2,'DOC-1001','Desarrollo de Software','1'),(2,5,'DOC-1002','Bases de Datos','1'),(3,1,'DOC-1003','Redes y Comunicaciones','1'),(4,3,'DOC-1004','Gestión de Proyectos','1'),(5,4,'DOC-1005','Algoritmos','1');
+INSERT INTO `profesor` VALUES (1,2,18,'DOC-1001','Desarrollo de Software','1'),(2,5,18,'DOC-1002','Bases de Datos','1'),(3,1,19,'DOC-1003','Redes y Comunicaciones','1'),(4,3,19,'DOC-1004','Gestión de Proyectos','1'),(5,4,19,'DOC-1005','Algoritmos','1');
 /*!40000 ALTER TABLE `profesor` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -374,4 +383,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-16 11:44:15
+-- Dump completed on 2026-11-11 23:59:57
