@@ -16,11 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.empresa.entity.Seccion;
 import com.empresa.service.SeccionService;
 
+import com.empresa.util.AppSettings;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/secciones")
-@CrossOrigin("http://localhost:4200")
+@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
 @RequiredArgsConstructor
 public class SeccionController {
 

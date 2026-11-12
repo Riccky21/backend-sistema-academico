@@ -16,11 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.empresa.entity.Estudiante;
 import com.empresa.service.EstudianteService;
 
+import com.empresa.util.AppSettings;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/estudiantes")
-@CrossOrigin("http://localhost:4200")
+@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
 @RequiredArgsConstructor
 public class EstudianteController {
 

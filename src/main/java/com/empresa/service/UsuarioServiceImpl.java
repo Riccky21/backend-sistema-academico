@@ -1,5 +1,7 @@
 package com.empresa.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.empresa.dto.UsuarioResponseDto;
@@ -30,6 +32,12 @@ public class UsuarioServiceImpl implements UsuarioService{
 			objDto.setCorreo(objUsuario.getCorreo());
 			return objDto;
 		}
+	}
+
+	@Override
+	public List<UsuarioResponseDto> listaUsuarios() {
+		return repository.findAll().stream().map(u -> new UsuarioResponseDto(
+				u.getIdUsuario(), u.getNombreCompleto(), u.getDni(), u.getCorreo())).toList();
 	}
 
 }

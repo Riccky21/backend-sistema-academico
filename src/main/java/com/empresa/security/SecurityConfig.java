@@ -60,6 +60,7 @@ public class SecurityConfig   {
         					.requestMatchers("/api/matriculas/**").permitAll()
         					.requestMatchers("/api/profesores/**").permitAll()
         					.requestMatchers("/api/secciones/**").permitAll()
+        					.requestMatchers("/api/util/**").permitAll()
         .anyRequest()
         .authenticated());
         
