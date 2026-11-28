@@ -2,8 +2,10 @@ package com.empresa.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -57,6 +59,13 @@ public class SecurityConfig   {
         					.requestMatchers("/api/usuario/**").permitAll()
         					.requestMatchers("/api/cursos/**").permitAll()
         					.requestMatchers("/api/estudiantes/**").permitAll()
+                            .requestMatchers(HttpMethod.OPTIONS, "/api/matriculas/consulta", "/api/matriculas/reporte")
+                                .permitAll()
+                            .requestMatchers("/api/matriculas/consulta", "/api/matriculas/reporte")
+                                .access((authentication, context) -> new AuthorizationDecision(
+                                        authentication.get().getPrincipal() instanceof UsuarioPrincipal usuario
+                                                && usuario.getOpciones().stream()
+                                                        .anyMatch(opcion -> "registroMatricula".equals(opcion.getRuta()))))
         					.requestMatchers("/api/matriculas/**").permitAll()
         					.requestMatchers("/api/profesores/**").permitAll()
         					.requestMatchers("/api/secciones/**").permitAll()
