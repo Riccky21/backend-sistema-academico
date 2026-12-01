@@ -97,7 +97,21 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/dataCatalogo/**").permitAll()
                 .requestMatchers("/api/usuario/**").permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/api/cursos/consulta", "/api/cursos/reporte")
+                .permitAll()
+                .requestMatchers("/api/cursos/consulta", "/api/cursos/reporte")
+                .access((authentication, context) -> new AuthorizationDecision(
+                        authentication.get().getPrincipal() instanceof UsuarioPrincipal usuario
+                        && usuario.getOpciones().stream()
+                            .anyMatch(opcion -> "crudCurso".equals(opcion.getRuta()))))
                 .requestMatchers("/api/cursos/**").permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/api/estudiantes/consulta", "/api/estudiantes/reporte")
+                .permitAll()
+                .requestMatchers("/api/estudiantes/consulta", "/api/estudiantes/reporte")
+                .access((authentication, context) -> new AuthorizationDecision(
+                        authentication.get().getPrincipal() instanceof UsuarioPrincipal usuario
+                        && usuario.getOpciones().stream()
+                            .anyMatch(opcion -> "crudUsuario".equals(opcion.getRuta()))))
                 .requestMatchers("/api/estudiantes/**").permitAll()
 
                 .requestMatchers(HttpMethod.OPTIONS,

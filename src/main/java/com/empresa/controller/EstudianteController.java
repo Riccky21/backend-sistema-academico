@@ -11,8 +11,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.empresa.dto.EstudianteConsultaDto;
+import com.empresa.dto.EstudianteReporteDto;
 import com.empresa.entity.Estudiante;
 import com.empresa.service.EstudianteService;
 
@@ -32,6 +35,23 @@ public class EstudianteController {
     @GetMapping
     public ResponseEntity<List<Estudiante>> listar() {
         return ResponseEntity.ok(estudianteService.listarEstudiantes());
+    }
+
+    @GetMapping("/consulta")
+    public ResponseEntity<List<EstudianteConsultaDto>> consultar(
+            @RequestParam(required = false) Integer idCarrera,
+            @RequestParam(required = false) String estado) {
+        if ((idCarrera == null && estado == null)
+                || (idCarrera != null && idCarrera <= 0)
+                || (estado != null && !List.of("0", "1").contains(estado))) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(estudianteService.consultar(idCarrera, estado));
+    }
+
+    @GetMapping("/reporte")
+    public ResponseEntity<EstudianteReporteDto> reporte() {
+        return ResponseEntity.ok(estudianteService.generarReporte());
     }
 
     @GetMapping("/{id}")
